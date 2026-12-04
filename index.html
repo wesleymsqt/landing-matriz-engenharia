@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matriz Engenharia · Consultoria e projetos elétricos em Sobral e Ubajara</title>
+  <meta name="description" content="Matriz Engenharia: projetos elétricos residenciais, comerciais e industriais, medição agrupada, subestação, energia solar fotovoltaica, CCM e CFTV. Atendimento em Sobral, Ubajara e região. Peça seu orçamento pelo WhatsApp." />
+  <meta name="theme-color" content="#0c0a0b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Matriz Engenharia · Consultoria e projetos elétricos" />
+  <meta property="og:description" content="Do projeto à energização: medição agrupada, subestação, fotovoltaico, CCM e adequação industrial em Sobral, Ubajara e região." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="48 38 654 684"><path fill="currentColor" d="M58 80 L88 48 L218 48 L170 98 L106 98 L106 640 L284 462 L165 462 L215 412 L468 196 L268 412 L412 412 L362 462 L112 712 L84 712 L58 686ZM692 680 L662 712 L532 712 L580 662 L644 662 L644 120 L466 298 L585 298 L535 348 L282 564 L482 348 L338 348 L388 298 L638 48 L666 48 L692 74Z"/></symbol>
+    <symbol id="logo-word" viewBox="814 262 1100 302"><path d="M843.2 400V267H851.4L913.1 373.6H908.7L970.3 267H978.3L978.5 400H969L968.8 281.6H971.4L913.1 382.3H908.4L849.8 281.6H852.7V400ZM1072.6 400 1133.8 267H1143.5L1204.6 400H1194.2L1136.4 273.1H1140.6L1083 400ZM1095 362.6 1098.2 354.4H1177.9L1181.1 362.6ZM1324.2 400V275.7H1276.4V267H1381.8V275.7H1333.9V400ZM1475.7 400V267H1523.4Q1548.5 267 1562.8 278.8Q1577 290.6 1577 311.8Q1577 325.7 1570.6 335.7Q1564.1 345.7 1552.1 351.1Q1540.2 356.5 1523.4 356.5H1481.1L1485.4 351.9V400ZM1568.1 400 1533.5 351.7H1544.5L1579.1 400ZM1485.4 352.5 1481.1 347.9H1523.4Q1544.9 347.9 1556 338.4Q1567.1 328.9 1567.1 311.8Q1567.1 294.6 1556 285.1Q1544.9 275.7 1523.4 275.7H1481.1L1485.4 271ZM1682.5 400V267H1692.2V400ZM1794.3 400V393.2L1889.2 271.9L1890.1 275.7H1795.5V267H1899.4V273.8L1804.8 395.1L1803.7 391.3H1901.5V400Z"/><path d="M832.9 560V492.8H879V498.9H840V553.9H880.5V560ZM839.3 528.9V522.8H874.8V528.9ZM943.3 560V492.8H949.2L995.5 551.2H992.5V492.8H999.5V560H993.6L947.3 501.6H950.4V560ZM1097 560.6Q1089.3 560.6 1082.8 558Q1076.3 555.5 1071.6 550.9Q1066.8 546.3 1064.2 540Q1061.5 533.8 1061.5 526.4Q1061.5 519 1064.2 512.8Q1066.8 506.5 1071.6 501.9Q1076.4 497.3 1082.9 494.8Q1089.4 492.2 1097.1 492.2Q1104.7 492.2 1111.1 494.6Q1117.5 497 1122 501.9L1117.6 506.4Q1113.4 502.2 1108.3 500.4Q1103.2 498.6 1097.4 498.6Q1091.1 498.6 1085.9 500.6Q1080.7 502.7 1076.8 506.5Q1072.9 510.3 1070.7 515.3Q1068.6 520.4 1068.6 526.4Q1068.6 532.4 1070.7 537.4Q1072.9 542.5 1076.8 546.3Q1080.7 550.1 1085.9 552.2Q1091.1 554.2 1097.3 554.2Q1103 554.2 1108.2 552.5Q1113.3 550.8 1117.6 546.7L1121.6 552Q1116.8 556.3 1110.4 558.4Q1104 560.6 1097 560.6ZM1121.6 552 1114.8 551.2V526.4H1121.6ZM1187.9 560V492.8H1233.9V498.9H1195V553.9H1235.4V560ZM1194.2 528.9V522.8H1229.7V528.9ZM1298.2 560V492.8H1304.1L1350.4 551.2H1347.4V492.8H1354.4V560H1348.5L1302.3 501.6H1305.3V560ZM1471.6 560V492.8H1478.6V560ZM1422.4 560V492.8H1429.5V560ZM1428.7 529V522.8H1472.2V529ZM1535.8 560 1566.6 492.8H1573.6L1604.3 560H1596.8L1568.6 496.9H1571.5L1543.2 560ZM1547.9 542 1550.1 536.3H1589.1L1591.2 542ZM1661.6 560V492.8H1686.7Q1699.5 492.8 1706.8 498.9Q1714.2 505 1714.2 515.8Q1714.2 522.9 1710.9 528.1Q1707.6 533.2 1701.4 536Q1695.3 538.7 1686.7 538.7H1665.5L1668.7 535.4V560ZM1707.5 560 1690.2 535.6H1697.9L1715.2 560ZM1668.7 536 1665.5 532.6H1686.5Q1696.6 532.6 1701.8 528.2Q1707.1 523.8 1707.1 515.8Q1707.1 507.8 1701.8 503.4Q1696.6 498.9 1686.5 498.9H1665.5L1668.7 495.6ZM1777.1 560V492.8H1784.2V560ZM1841.5 560 1872.2 492.8H1879.2L1910 560H1902.5L1874.2 496.9H1877.1L1848.9 560ZM1853.6 542 1855.7 536.3H1894.8L1896.9 542Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" /></g></symbol>
+
+    <!-- Serviços (traço fino, 40x40) -->
+    <symbol id="s-home" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 16 9l12 10M7 16.5V33h18V16.5" /><path d="M28 33h8V14h-8M31 18h2M31 22h2M31 26h2" /><path d="m16.8 18-3.4 5.4h3.4l-1.6 5" /></g></symbol>
+    <symbol id="s-meters" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="32" height="28" rx="2" /><path d="M14.7 6v28M25.3 6v28M4 20h32" /><circle cx="9.4" cy="13" r="2.6" /><circle cx="20" cy="13" r="2.6" /><circle cx="30.6" cy="13" r="2.6" /><circle cx="9.4" cy="27" r="2.6" /><circle cx="20" cy="27" r="2.6" /><circle cx="30.6" cy="27" r="2.6" /></g></symbol>
+    <symbol id="s-sub" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3 13 35M20 3l7 32M15.2 25h9.6M16.6 18.5h6.8M18 12h4M8 9h24M11 9v3M29 9v3M20 3v6" /><path d="M14 31.5 25.5 25M14.5 25 26 31.5" /></g></symbol>
+    <symbol id="s-solar" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 10 17h24l-4 15Z" /><path d="M8 24.5h24M16 17l-2 15M24.5 17l-2 15M18 32v4M13 36h12" /><circle cx="30" cy="8" r="3" /><path d="M30 1.5v1.5M36.5 8H35M34.6 3.4l-1 1M25.4 3.4l1 1" /></g></symbol>
+    <symbol id="s-ccm" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="26" height="34" rx="2" /><circle cx="13" cy="10" r="1.8" /><circle cx="20" cy="10" r="1.8" /><circle cx="27" cy="10" r="1.8" /><circle cx="13" cy="17" r="1.8" /><circle cx="20" cy="17" r="1.8" /><circle cx="27" cy="17" r="1.8" /><circle cx="20" cy="27.5" r="3.6" /><path d="M20 25v2.5M12 33h16" /></g></symbol>
+    <symbol id="s-factory" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 35V18l9 5v-5l9 5v-5l9 5V6h6v29Z" /><path d="M9 29h3M17 29h3M25 29h3" /><path d="M30 11h6" /></g></symbol>
+    <symbol id="s-cam" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 28 5l3 10-24 6Z" /><path d="m31 11 5-1.4 1.6 6-5 1.4M15 19.5l2 6H7v5M4 25v11" /><circle cx="25" cy="11" r="1.2" /></g></symbol>
+    <symbol id="s-tools" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a12 12 0 0 1 24 0" /><path d="M5 22h30v3H5zM17 10.5V7h6v3.5M20 22v-8" /><path d="m12 36 3.4-6.6M28 36l-3.4-6.6M15 32.4h10" /></g></symbol>
+
+    <!-- Diferenciais -->
+    <symbol id="d-loop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a10 10 0 0 1 18-4l2 2M26 19a10 10 0 0 1-18 4l-2-2" /><path d="M26 5v6h-6M6 27v-6h6" /></g></symbol>
+    <symbol id="d-doc" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h11l6 6v20H8Z" /><path d="M19 3v6h6M12 15h9M12 19.5h9M12 24h5" /></g></symbol>
+    <symbol id="d-shield" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7.5v7.8C5 22 9.6 27 16 29c6.4-2 11-7 11-13.7V7.5Z" /><path d="m17 10-4.4 7h4l-1.2 5.4L20 15h-4" /></g></symbol>
+    <symbol id="d-route" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="24" r="3" /><path d="M24 15s5-4.4 5-8.2a5 5 0 0 0-10 0C19 10.6 24 15 24 15Z" /><circle cx="24" cy="7" r="1.4" /><path d="M11 24h6a4 4 0 0 0 0-8h-2a3 3 0 0 1 0-6h1" stroke-dasharray="2 2.6" /></g></symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="Matriz Engenharia, início">
+      <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+      <svg class="brand__word" aria-hidden="true"><use href="#logo-word" /></svg>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#grupo-a">Grupo A</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#obras">Obras</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--red btn--sm" data-whatsapp="Olá! Vim pelo site e gostaria de um orçamento." href="#contato">
+      <svg aria-hidden="true"><use href="#i-wa" /></svg>
+      <span>Orçamento</span>
+    </a>
+  </header>
+
+  <!-- ============ HERO 3D ============ -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <canvas class="hero__canvas" id="scene" aria-hidden="true"></canvas>
+    <div class="hero__fallback" aria-hidden="true"><svg><use href="#logo-mark" /></svg></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--line"><span class="hide-sm">Consultoria e </span>projetos elétricos · Sobral e Ubajara</p>
+        <h1 id="hero-title" class="hero__title">
+          Engenharia elétrica do <span class="glow">projeto</span> à <span class="nowrap"><span class="glow">energização</span>.</span>
+        </h1>
+        <p class="hero__lead">
+          Projetos residenciais, comerciais e industriais, medição agrupada, subestação e sistemas
+          fotovoltaicos. A mesma equipe que projeta acompanha a execução, com a documentação que a
+          concessionária exige.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--red" data-whatsapp="Olá! Vim pelo site e gostaria de um orçamento." href="#contato">
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Solicitar orçamento
+          </a>
+          <a class="btn btn--ghost" href="#servicos">
+            Ver serviços
+            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+        <ul class="hero__perks" aria-label="Diferenciais">
+          <li><svg aria-hidden="true"><use href="#i-bolt" /></svg><span><strong>Há 4 anos</strong> projetando e implementando</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><strong>Projeto e execução</strong> no mesmo time</span></li>
+          <li><svg aria-hidden="true"><use href="#i-pin" /></svg><span><strong>Visita técnica</strong> em Sobral, Ubajara e região</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="hero__hint" aria-hidden="true"><span></span>Mova o cursor: a energia acompanha</p>
+  </section>
+
+  <main id="conteudo">
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="section services" id="servicos" aria-labelledby="sv-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Nossos serviços</p>
+            <h2 id="sv-title" class="h2" data-reveal>Soluções elétricas completas, <em>da baixa à média tensão</em>.</h2>
+          </div>
+          <p class="section__lead" data-reveal>Cada projeto sai dimensionado para o seu consumo, dentro das normas técnicas e pronto para ser executado. Toque em um serviço para falar direto com a equipe.</p>
+        </header>
+
+        <ul class="sv-grid">
+          <li><a class="sv" data-whatsapp="Olá! Preciso de um projeto elétrico residencial ou comercial." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-home" /></svg></span>
+            <h3>Projeto elétrico residencial e comercial</h3>
+            <p>Casas, lojas, escritórios e prédios: quadros, circuitos, aterramento e SPDA dimensionados para o uso real.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Preciso de um projeto de medição agrupada." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-meters" /></svg></span>
+            <h3>Medição agrupada</h3>
+            <p>Projeto para condomínios, vilas e prédios com várias unidades consumidoras no mesmo ponto de entrega.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Preciso de um projeto de subestação." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-sub" /></svg></span>
+            <h3>Subestação</h3>
+            <p>Projeto de subestação para quem é atendido em média tensão: transformação, proteção e medição.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Quero um projeto de energia solar fotovoltaica." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-solar" /></svg></span>
+            <h3>Energia solar fotovoltaica</h3>
+            <p>Projeto e viabilidade técnica do sistema solar, do dimensionamento ao pedido de acesso na concessionária.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Preciso de um centro de comando de motores (CCM)." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-ccm" /></svg></span>
+            <h3>Centro de comando de motores</h3>
+            <p>Painéis de CCM para bombas e motores, com comando e proteção integrados em um só quadro.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Preciso adequar a instalação elétrica da minha indústria." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-factory" /></svg></span>
+            <h3>Adequação industrial</h3>
+            <p>Visita técnica, diagnóstico e adequação de instalações elétricas industriais às normas vigentes.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Quero um projeto de CFTV." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-cam" /></svg></span>
+            <h3>Projeto de CFTV</h3>
+            <p>Câmeras, cabeamento e gravação planejados junto com o projeto elétrico, sem gambiarra depois.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+          <li><a class="sv" data-whatsapp="Olá! Preciso de execução de serviços elétricos." href="#contato">
+            <span class="sv__ico"><svg aria-hidden="true"><use href="#s-tools" /></svg></span>
+            <h3>Execução de serviços elétricos</h3>
+            <p>Instalação e montagem do que foi projetado, com acompanhamento da engenharia até a energização.</p>
+            <span class="sv__go">Pedir orçamento <svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ GRUPO A ============ -->
+    <section class="groupa" id="grupo-a" aria-labelledby="ga-title">
+      <div class="groupa__facets" aria-hidden="true"></div>
+      <div class="container groupa__grid">
+        <div class="groupa__text">
+          <p class="eyebrow eyebrow--light" data-reveal>Para indústrias e grandes consumidores</p>
+          <h2 id="ga-title" class="h2" data-reveal>Sabia que você, <strong>cliente Grupo A</strong>, pode estar <strong>pagando multa</strong> sem saber?</h2>
+          <p data-reveal>Quem é atendido em média tensão paga por demanda e por energia reativa. Fator de potência abaixo de 0,92 e demanda acima da contratada viram cobranças extras na fatura, todo mês.</p>
+          <ul class="groupa__list" data-reveal>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>Análise das faturas e do perfil de consumo</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>Correção do fator de potência</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg>Revisão da demanda contratada</li>
+          </ul>
+          <a class="btn btn--white" data-whatsapp="Olá! Sou cliente Grupo A e quero analisar minha conta de energia." href="#contato" data-reveal>
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Quero analisar minha conta
+          </a>
+        </div>
+
+        <figure class="gauge" data-reveal aria-labelledby="gauge-cap">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Medidor de fator de potência: a faixa abaixo de 0,92 gera cobrança de reativos">
+            <defs>
+              <linearGradient id="g-arc" x1="0" x2="1"><stop offset="0" stop-color="#ffd2d4" /><stop offset=".78" stop-color="#ff9aa0" /><stop offset=".8" stop-color="#ffffff" /><stop offset="1" stop-color="#ffffff" /></linearGradient>
+            </defs>
+            <path class="gauge__track" d="M30 170a130 130 0 0 1 260 0" />
+            <path class="gauge__bad" d="M30 170a130 130 0 0 1 225.7-87.9" />
+            <path class="gauge__ok" d="M258.8 85.7A130 130 0 0 1 290 170" />
+            <g class="gauge__ticks">
+              <path d="M30 170h14M160 40v14M290 170h-14M68 78l10 10M252 78l-10 10" />
+            </g>
+            <text x="30" y="194">0,70</text>
+            <text x="160" y="28" text-anchor="middle">0,85</text>
+            <text x="290" y="194" text-anchor="end">1,00</text>
+            <text class="gauge__mark" x="270" y="72">0,92</text>
+            <g class="gauge__needle" transform="rotate(-70 160 170)">
+              <path d="M160 170 156 168 160 58 164 168Z" />
+              <circle cx="160" cy="170" r="10" />
+            </g>
+          </svg>
+          <figcaption id="gauge-cap"><span class="gauge__val">FP <b data-pf>0,74</b></span><span class="gauge__state" data-pf-state>Cobrança de reativos</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSO ============ -->
+    <section class="section section--light process" id="processo" aria-labelledby="pr-title">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow" data-reveal>Como trabalhamos</p>
+          <h2 id="pr-title" class="h2" data-reveal>Do levantamento à <em>luz acesa</em>, um caminho só.</h2>
+          <p class="section__lead" data-reveal>Como num diagrama unifilar: cada etapa alimenta a próxima, sem perder informação no meio do caminho.</p>
+        </header>
+
+        <div class="wire" aria-hidden="true">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path class="wire__base" d="M0 60H1200" />
+            <path class="wire__live" d="M0 60H1200" />
+          </svg>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__node"><span>01</span></span>
+            <h3>Visita técnica</h3>
+            <p>Levantamos cargas, padrão de entrada e o que já existe no local. Em Sobral, Ubajara e região.</p>
+          </li>
+          <li class="step">
+            <span class="step__node"><span>02</span></span>
+            <h3>Projeto e dimensionamento</h3>
+            <p>Cálculo de cargas, condutores, proteções e quadros, seguindo as normas técnicas e da concessionária.</p>
+          </li>
+          <li class="step">
+            <span class="step__node"><span>03</span></span>
+            <h3>Documentação e aprovação</h3>
+            <p>Memorial, ART e pedido junto à concessionária. Você acompanha cada etapa pelo WhatsApp.</p>
+          </li>
+          <li class="step">
+            <span class="step__node"><span>04</span></span>
+            <h3>Execução e energização</h3>
+            <p>Montagem e instalação acompanhadas pela engenharia, até a ligação e a entrega.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section class="section why" aria-labelledby="why-title">
+      <div class="container why__grid">
+        <header class="why__head">
+          <p class="eyebrow" data-reveal>Por que a Matriz</p>
+          <h2 id="why-title" class="h2" data-reveal>Engenharia que <em>assina</em> o que projeta.</h2>
+          <p class="section__lead" data-reveal>Instalação elétrica não é lugar para improviso. Por isso cada trabalho tem engenheiro responsável do começo ao fim.</p>
+          <a class="btn btn--red" data-whatsapp="Olá! Quero conversar sobre um projeto elétrico." href="#contato" data-reveal>
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Falar com um engenheiro
+          </a>
+        </header>
+        <ul class="why__list">
+          <li class="why__item" data-reveal>
+            <svg aria-hidden="true"><use href="#d-loop" /></svg>
+            <div><h3>Quem projeta, executa</h3><p>Projeto e obra conversam: menos retrabalho e nenhuma surpresa na hora de ligar.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <svg aria-hidden="true"><use href="#d-shield" /></svg>
+            <div><h3>Segurança e normas</h3><p>Projetos conforme as normas técnicas brasileiras e os padrões da concessionária.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <svg aria-hidden="true"><use href="#d-doc" /></svg>
+            <div><h3>Responsabilidade técnica</h3><p>ART, memorial descritivo e documentação completa para aprovar e regularizar.</p></div>
+          </li>
+          <li class="why__item" data-reveal>
+            <svg aria-hidden="true"><use href="#d-route" /></svg>
+            <div><h3>Atendimento local</h3><p>Equipe na região, com visita técnica em Sobral, Ubajara e cidades próximas.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ OBRAS ============ -->
+    <section class="section section--light works" id="obras" aria-labelledby="wk-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Obras e bastidores</p>
+            <h2 id="wk-title" class="h2" data-reveal>Engenharia <em>em campo</em>.</h2>
+          </div>
+          <p class="section__lead" data-reveal>Alguns trabalhos que mostramos no Instagram. Acompanhe por lá as obras, as visitas técnicas e as dicas de segurança elétrica.</p>
+        </header>
+
+        <ul class="wk-grid">
+          <li class="wk wk--tall" data-photo="assets/fotos/ccm-bombas.jpg" data-alt="Centro de comando de motores montado pela Matriz Engenharia">
+            <div class="wk__art wk__art--panel" aria-hidden="true">
+              <svg viewBox="0 0 200 260"><rect x="30" y="14" width="140" height="232" rx="6" class="p-box" /><g class="p-leds"><circle cx="62" cy="54" r="8" /><circle cx="90" cy="54" r="8" /><circle cx="118" cy="54" r="8" /><circle cx="146" cy="54" r="8" /></g><g class="p-amber"><circle cx="62" cy="86" r="7" /><circle cx="90" cy="86" r="7" /><circle cx="118" cy="86" r="7" /><circle cx="146" cy="86" r="7" /></g><g class="p-knobs"><circle cx="62" cy="118" r="7" /><circle cx="90" cy="118" r="7" /><circle cx="118" cy="118" r="7" /><circle cx="146" cy="118" r="7" /></g><circle cx="100" cy="176" r="15" class="p-stop" /><rect x="80" y="202" width="40" height="20" rx="2" class="p-warn" /></svg>
+            </div>
+            <div class="wk__cap"><span class="chip">CCM</span><p>Centro de comando de motores projetado para o controle integrado de quatro bombas.</p></div>
+          </li>
+          <li class="wk" data-photo="assets/fotos/visita-tecnica.jpg" data-alt="Visita técnica para adequação de instalação elétrica industrial">
+            <div class="wk__art wk__art--route" aria-hidden="true">
+              <svg viewBox="0 0 300 200"><path d="M70 40c40 10 70 30 60 60s-60 30-40 60 100 10 140 0" class="r-path" /><circle cx="70" cy="40" r="7" class="r-dot" /><circle cx="230" cy="160" r="7" class="r-dot" /><text x="84" y="34">Ubajara · CE</text><text x="226" y="190" text-anchor="end">Sobral · CE</text></svg>
+            </div>
+            <div class="wk__cap"><span class="chip">Industrial</span><p>Visita técnica para adequação de instalação elétrica industrial.</p></div>
+          </li>
+          <li class="wk" data-photo="assets/fotos/cftv.jpg" data-alt="Equipe da Matriz Engenharia em serviço de projeto elétrico e CFTV">
+            <div class="wk__art" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#s-cam" /></svg></div>
+            <div class="wk__cap"><span class="chip">CFTV</span><p>Projetos elétrico e de CFTV, com instalação pela mesma equipe.</p></div>
+          </li>
+          <li class="wk" data-photo="assets/fotos/residencial.jpg" data-alt="Fachada de residência com projeto elétrico da Matriz Engenharia">
+            <div class="wk__art" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#s-home" /></svg></div>
+            <div class="wk__cap"><span class="chip">Residencial</span><p>Por que contratar a Matriz para o seu projeto elétrico residencial?</p></div>
+          </li>
+          <li class="wk" data-photo="assets/fotos/solar.jpg" data-alt="Medição em sistema fotovoltaico">
+            <div class="wk__art" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#s-solar" /></svg></div>
+            <div class="wk__cap"><span class="chip">Fotovoltaico</span><p>Projeto e viabilidade técnica de energia solar.</p></div>
+          </li>
+        </ul>
+        <div class="works__more" data-reveal>
+          <a class="btn btn--dark" data-link="instagram" href="#obras">
+            <svg aria-hidden="true"><use href="#i-ig" /></svg>
+            Ver mais no @matrizengenhari
+          </a>
+        </div>
+
+        <!-- Depoimentos: ficam ocultos até haver avaliações reais, com autorização dos clientes. -->
+        <div class="quotes" hidden>
+          <blockquote class="quote"><p>“Depoimento real do cliente.”</p><footer>Nome do cliente · Cidade</footer></blockquote>
+          <blockquote class="quote"><p>“Depoimento real do cliente.”</p><footer>Nome do cliente · Cidade</footer></blockquote>
+          <blockquote class="quote"><p>“Depoimento real do cliente.”</p><footer>Nome do cliente · Cidade</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÁREA DE ATUAÇÃO ============ -->
+    <section class="section area" id="atuacao" aria-labelledby="ar-title">
+      <div class="container area__grid">
+        <div class="area__text">
+          <p class="eyebrow" data-reveal>Onde atendemos</p>
+          <h2 id="ar-title" class="h2" data-reveal>Da Serra da Ibiapaba <em>à Zona Norte</em>.</h2>
+          <p class="section__lead" data-reveal>Estamos entre Sobral e Ubajara, com visita técnica nas duas cidades e na região. Para outras cidades, consulte pelo WhatsApp.</p>
+          <ul class="area__places" data-reveal>
+            <li><svg aria-hidden="true"><use href="#i-pin" /></svg><div><strong>Sobral</strong><span>Ceará</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-pin" /></svg><div><strong>Ubajara</strong><span>Ceará</span></div></li>
+            <li><svg aria-hidden="true"><use href="#i-plus" /></svg><div><strong>Região</strong><span>Sob consulta</span></div></li>
+          </ul>
+        </div>
+        <div class="map" aria-hidden="true">
+          <svg viewBox="0 0 420 340">
+            <g class="map__grid"><path d="M0 40H420M0 100H420M0 160H420M0 220H420M0 280H420M60 0V340M140 0V340M220 0V340M300 0V340M380 0V340" /></g>
+            <path class="map__route-base" d="M92 92c46 6 82 26 84 62s-44 44-34 82 100 40 176 34" />
+            <path class="map__route" d="M92 92c46 6 82 26 84 62s-44 44-34 82 100 40 176 34" />
+            <g class="map__pin" transform="translate(92 92)"><circle r="22" class="map__pulse" /><circle r="9" /></g>
+            <g class="map__pin" transform="translate(318 270)"><circle r="22" class="map__pulse" /><circle r="9" /></g>
+            <g class="map__hub" transform="translate(190 186)"><circle r="24" /><use href="#logo-mark" x="-13" y="-13" width="26" height="26" /></g>
+            <text x="92" y="58" text-anchor="middle">UBAJARA · CE</text>
+            <text x="318" y="318" text-anchor="middle">SOBRAL · CE</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="section section--light faq-sec" id="duvidas" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <header>
+          <p class="eyebrow" data-reveal>Dúvidas frequentes</p>
+          <h2 id="faq-title" class="h2" data-reveal>Antes de <em>ligar</em> a gente.</h2>
+          <p class="section__lead" data-reveal>Não achou sua pergunta? Mande no WhatsApp que um engenheiro responde.</p>
+        </header>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>Quanto custa um projeto elétrico?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Depende do tipo de imóvel, da carga instalada e do que a concessionária exige. O valor é sob consulta: conte o que você precisa e enviamos um orçamento.</p>
+          </details>
+          <details>
+            <summary>Quando preciso de medição agrupada?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Quando várias unidades consumidoras, como apartamentos, salas ou casas de uma vila, são ligadas a partir do mesmo ponto de entrega. O projeto define o padrão e as medições de cada unidade.</p>
+          </details>
+          <details>
+            <summary>Minha empresa é Grupo A. Como sei se pago multa?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Na fatura aparecem itens como energia reativa excedente e ultrapassagem de demanda. Envie as últimas contas e analisamos o que está sendo cobrado e como corrigir.</p>
+          </details>
+          <details>
+            <summary>Vocês fazem só o projeto ou também executam?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Os dois. Você pode contratar só o projeto ou o projeto com a execução dos serviços elétricos, acompanhados pela engenharia.</p>
+          </details>
+          <details>
+            <summary>Fazem projeto de energia solar?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Sim. Fazemos o projeto e o estudo de viabilidade técnica do sistema fotovoltaico, incluindo a documentação para o pedido de acesso.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA / CONTATO ============ -->
+    <section class="cta" id="contato" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="container cta__grid">
+        <div class="cta__text">
+          <p class="eyebrow" data-reveal>Entre em contato</p>
+          <h2 id="cta-title" class="h2" data-reveal>Vamos tirar seu projeto <em>do papel</em>?</h2>
+          <p data-reveal>Conte o que você precisa e a mensagem já sai pronta para o WhatsApp da Matriz. O orçamento é sem compromisso.</p>
+          <div class="cta__links" data-reveal>
+            <a class="contact-line" data-whatsapp="Olá! Vim pelo site." href="#contato"><svg aria-hidden="true"><use href="#i-wa" /></svg><span data-phone>WhatsApp da Matriz</span></a>
+            <a class="contact-line" data-link="instagram" href="#obras"><svg aria-hidden="true"><use href="#i-ig" /></svg><span>@matrizengenhari</span></a>
+            <p class="contact-line"><svg aria-hidden="true"><use href="#i-pin" /></svg><span>Sobral e Ubajara, Ceará</span></p>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quote-form" novalidate data-reveal>
+          <div class="form__row">
+            <label class="field">
+              <span>Seu nome</span>
+              <input name="nome" type="text" autocomplete="name" required placeholder="Como podemos te chamar?" />
+            </label>
+            <label class="field">
+              <span>Cidade</span>
+              <select name="cidade">
+                <option>Sobral</option>
+                <option>Ubajara</option>
+                <option>Outra cidade da região</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Serviço</span>
+            <select name="servico">
+              <option>Projeto elétrico residencial ou comercial</option>
+              <option>Medição agrupada</option>
+              <option>Subestação</option>
+              <option>Energia solar fotovoltaica</option>
+              <option>Centro de comando de motores (CCM)</option>
+              <option>Adequação de instalação industrial</option>
+              <option>Projeto de CFTV</option>
+              <option>Execução de serviços elétricos</option>
+              <option>Análise de conta Grupo A</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <fieldset class="field field--chips">
+            <legend>Tipo de imóvel</legend>
+            <label class="chip-opt"><input type="radio" name="imovel" value="residencial" checked /><span>Residencial</span></label>
+            <label class="chip-opt"><input type="radio" name="imovel" value="comercial" /><span>Comercial</span></label>
+            <label class="chip-opt"><input type="radio" name="imovel" value="industrial" /><span>Industrial</span></label>
+            <label class="chip-opt"><input type="radio" name="imovel" value="rural" /><span>Rural</span></label>
+          </fieldset>
+          <label class="field">
+            <span>Conte um pouco do projeto <small>(opcional)</small></span>
+            <textarea name="detalhes" rows="3" placeholder="Ex.: casa de 2 pavimentos, prédio com 8 salas, motor de 15 cv..."></textarea>
+          </label>
+          <button class="btn btn--red btn--block" type="submit">
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Enviar pelo WhatsApp
+          </button>
+          <p class="form-note" role="status" aria-live="polite">Sem compromisso: o valor é passado no atendimento.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#topo" aria-label="Matriz Engenharia, voltar ao topo">
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark" /></svg>
+          <svg class="brand__word" aria-hidden="true"><use href="#logo-word" /></svg>
+        </a>
+        <p class="footer__tag">Consultoria e projetos elétricos.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#grupo-a">Grupo A</a>
+        <a href="#processo">Como trabalhamos</a>
+        <a href="#obras">Obras</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="footer__contact">
+        <p><a data-whatsapp="Olá! Vim pelo site." href="#contato"><span data-phone>WhatsApp da Matriz</span></a></p>
+        <p><a data-link="instagram" href="#obras">@matrizengenhari</a></p>
+      </div>
+      <div class="footer__places">
+        <p><svg aria-hidden="true"><use href="#i-pin" /></svg> Sobral · CE</p>
+        <p><svg aria-hidden="true"><use href="#i-pin" /></svg> Ubajara · CE</p>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© <span id="year">2026</span> Matriz Engenharia. Todos os direitos reservados.</p>
+      <a class="credit" href="https://wesleymsqt.github.io/my-portfolio/" target="_blank" rel="noopener">Designed &amp; developed by <svg class="credit__logo" viewBox="3 -52 160 55" role="img" aria-label="wm"><path fill="currentColor" d="M18.6 0.9 17.7 0.1Q16.7 -10.7 15.7 -20Q14.6 -29.3 13.5 -38Q13.3 -40.1 12.7 -40.8Q12 -41.5 11 -41.5Q10 -41.5 8.7 -40.7Q7.4 -39.8 6 -38.4L4.8 -39.6Q8.3 -44.6 11.7 -47.1Q15 -49.6 18.4 -49.6Q22.2 -49.6 24.1 -47.5Q25.9 -45.4 26.2 -40.8Q26.8 -34.4 27.4 -26.5Q27.9 -18.7 28.3 -11Q32.9 -19.4 37.5 -28.6Q42.1 -37.9 46.9 -47.6H53Q53.4 -44.7 53.9 -39.8Q54.4 -34.9 54.9 -29.2Q55.3 -23.5 55.8 -18.1Q56.3 -12.6 56.7 -8.6Q60.2 -13.1 63 -16.8Q65.7 -20.5 68.5 -25.1Q70.1 -27.7 70.6 -30.3Q71.1 -32.9 70.1 -35.4L68.4 -39.8Q66.9 -43.9 68.8 -46.9Q70.6 -49.9 73.9 -49.9Q77.1 -49.9 78.7 -47.9Q80.2 -45.8 80.2 -42.6Q80.2 -40.3 79.2 -37.7Q78.1 -35 75.4 -30.2Q71.6 -23.5 65.6 -15.6Q59.6 -7.7 52.1 0.2L46.2 0.9L45.3 0.1Q44.5 -7.7 43.8 -15.1Q43 -22.5 41.9 -31.4Q38.2 -23.6 33.8 -15.2Q29.3 -6.9 24.9 0.2ZM87.6 0 75.4 0.7 74.6 0 82.3 -36.8Q83.2 -40.8 79.5 -42.3L77.7 -43.2L77.9 -44.2L96.5 -49.7L97.4 -48.8L95.3 -38Q100.4 -43.3 105.7 -46.5Q111 -49.6 115.6 -49.6Q118.8 -49.6 120.9 -47.7Q123 -45.7 123 -41.6Q123 -40.7 122.9 -39.8Q122.8 -38.9 122.7 -37.9Q127.7 -43.3 132.8 -46.5Q138 -49.6 142.7 -49.6Q145.9 -49.6 147.9 -47.7Q150 -45.7 150 -41.6Q150 -39.5 149.6 -37.2Q149.2 -35 148.6 -32.6L143.4 -11.2Q143 -9.6 142.7 -8.5Q142.4 -7.4 142.4 -6.6Q142.4 -4.5 144.1 -4.5Q145.6 -4.5 147.5 -5.8Q149.3 -7 151.5 -9.2L152.5 -8.2Q151.1 -6 148.8 -3.8Q146.5 -1.5 143.4 0Q140.4 1.5 136.6 1.5Q133.3 1.5 131.5 -0.1Q129.7 -1.6 129.7 -4.4Q129.7 -6.5 130.2 -8.8Q130.7 -11 131.4 -13.4L135.5 -30.3Q136.1 -32.9 136.6 -35.1Q137 -37.3 137 -38.7Q137 -42.2 133.8 -42.2Q129.2 -42.2 122.2 -35.3Q122.1 -35.1 122 -34.9Q122 -34.6 122 -34.3L119.2 -21.3Q118.1 -16 117.1 -10.7Q116.1 -5.4 115 0L102.9 0.7L102.1 0L108.8 -31.7Q109.2 -33.7 109.5 -35.5Q109.8 -37.2 109.8 -38.5Q109.8 -41.8 106.8 -41.8Q101.7 -41.8 94.8 -35.3L91.7 -21.3Q90.6 -16 89.6 -10.7Q88.6 -5.4 87.6 0Z"/><circle cx="152" cy="-5.5" r="7" fill="#ffb36b"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-whatsapp="Olá! Vim pelo site e gostaria de um orçamento." href="#contato" aria-label="Falar com a Matriz pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa" /></svg>
+  </a>
+</body>
+</html>
